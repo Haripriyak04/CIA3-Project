@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Patients — HMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center;">
+      <img src="img/logo.png" alt="Hospital Logo" class="logo">
+      <h1>Hospital Management System</h1>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="patients.html">Patients</a>
+      <a href="doctors.html">Doctors</a>
+      <a href="appointments.html">Appointments</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Register New Patient</h2>
+      <form id="patientForm" novalidate>
+        <label>Name <input type="text" id="p_name" required minlength="2"></label>
+        <label>Age <input type="number" id="p_age" required min="0"></label>
+        <label>Gender
+          <select id="p_gender" required>
+            <option value="">Select</option>
+            <option>Male</option><option>Female</option><option>Other</option>
+          </select>
+        </label>
+        <label>Phone <input type="tel" id="p_phone" pattern="[0-9]{10}" required placeholder="10 digits"></label>
+        <label>Email <input type="email" id="p_email" required></label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">Add Patient</button>
+          <button type="button" id="clearPatients" class="btn alt">Clear All</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Patient List</h2>
+      <table id="patientTable">
+        <thead>
+          <tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Email</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 HMS Frontend — ESE2 Project</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
